@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-main: #CFE3C1;
+  --color-bg-card: #ffffff;
+  --color-bg-card-secondary: #f0f7eb;
+  --color-bg-sidebar: #b8d4a8;
+  --color-accent-green: #4caf50;
+  --color-accent-blue: #2196f3;
+  --color-accent-orange: #ff9800;
+  --color-accent-red: #f44336;
+  --color-text-primary: #1a2e1a;
+  --color-text-secondary: #4a6a4a;
+  --color-text-muted: #7a9a7a;
+  --color-border: #d0e8c0;
+  --color-shadow: rgba(74, 124, 74, 0.12);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --radius-card: 16px;
+  --radius-btn: 10px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #CFE3C1;
+  color: #1a2e1a;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #a8c898; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #7aaa6a; }
+
+/* Card base */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(74, 124, 74, 0.10);
+  border: 1px solid #e0eed8;
+}
+
+.card-green {
+  background: #f0f7eb;
+  border-radius: 16px;
+  border: 1px solid #d0e8c0;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #4caf50, #2196f3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* React Grid Layout overrides */
+.react-grid-layout {
+  position: relative;
+}
+
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: rgba(76, 175, 80, 0.18);
+  border: 2px dashed #4caf50;
+  border-radius: 16px;
+  opacity: 0.8;
+  z-index: 2;
+  user-select: none;
+}
+
+.react-grid-item > .react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.react-grid-item:hover > .react-resizable-handle {
+  opacity: 1;
+}
+
+.react-grid-item > .react-resizable-handle::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #4caf50;
+  border-bottom: 2px solid #4caf50;
+  border-radius: 1px;
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e8f5e3 25%, #d0e8c0 50%, #e8f5e3 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Attendance colors */
+.attendance-safe { border-color: #4caf50; }
+.attendance-low  { border-color: #f44336; }
+.attendance-warn { border-color: #ff9800; }
+
+/* Nav active */
+.nav-active {
+  color: #4caf50;
+  background: rgba(76, 175, 80, 0.12);
+  border-radius: 10px;
+}
+
+/* Press animation */
+.btn-press:active {
+  transform: scale(0.95);
+}
+
+/* Page transition wrapper */
+.page-enter {
+  opacity: 0;
+  transform: translateY(16px);
+}
